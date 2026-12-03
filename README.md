@@ -16,3 +16,5 @@ This prototype begins with an HTML and CSS visual treatment. No Directors Notes 
 
 ## Current Status
 * **Week 1:** Initial planning complete, repository and [GitHub Project board](https://github.com/users/sigmaEta2004/projects/2/views/1) configured, and initial backlog defined.
+* **Week 2:** Initial home page done, with a full HTML structure and css to mirror the directors note website.
+* **Week 3:** website converted to React, as well as a basic search page being made.

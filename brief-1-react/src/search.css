@@ -1,4 +1,92 @@
+:root {
+    --backgroundColor: #1e1e1e;
+    --backgroundColor2: #3a3636;
+    --mainColor: #00ff7d;
+    --mainColorDarker: #1baa62;
+    --mainFont: "Open Sans";
+}
+
 #searchPage {
     padding-top: 20vh;
     
+}
+
+#searchBarSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding-top: 10vh;
+    width: 75%;
+    padding-left: 12.5%;
+    padding-right: 12.5%;
+    padding-bottom: 5vh;
+}
+
+#searchBarBox {
+    width: 75%;
+    height: 30px;
+    border-radius: 5px;
+    padding: 0px;
+    font-size: 16px;
+}
+
+#searchBar {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 10px;
+    font-size: 16px;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    color: var(--mainColorDarker);
+}
+
+    #searchBar:focus {
+        outline: none;
+        box-shadow: inset 0 0 5px var(--mainColor);
+    }
+
+#filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 5vh;
+}
+
+.filterItem {
+    padding: 1px 15px;
+    margin: 5px 10px 5px 10px;
+    border: 1px solid var(--mainColor);
+    color: var(--mainColor);
+    border-radius: 10px 0px 10px 0px;
+    background-color: var(--backgroundColor);
+    font-weight: bolder;
+    justify-content: center;
+    flex-direction: column;
+    display: flex;
+}
+.filterItem p {
+    width: 100%;
+    text-align: center;
+}
+.filterItem button {
+    appearance: none;
+    border: none;
+    padding: 5px;
+    font: inherit;
+    cursor: pointer;
+    background-color: var(--backgroundColor2);
+    color: var(--mainColorDarker);
+    border-radius: 10px 0px 10px 0px;
+    margin: 5px;
+}
+
+#searchBarDivider {
+    width: 85%;
+    margin-top: 20px;
+    border: 1px solid var(--mainColor);
 }

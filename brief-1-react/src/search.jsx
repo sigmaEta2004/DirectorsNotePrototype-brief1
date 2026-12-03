@@ -1,8 +1,10 @@
-import { useState } from 'react'
 import './search.css'
 
 
-
 export default function Search() {
-    return <div>Search page</div>
+    return (
+    <div id="searchPage">
+            <p>Search Page</p>
+    </div>
+)
 }

@@ -90,3 +90,68 @@
     margin-top: 20px;
     border: 1px solid var(--mainColor);
 }
+
+#filmList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 85%;
+    margin: 30px auto;
+    color: var(--mainColor);
+}
+
+.filmCard {
+    flex: 0 1 240px;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px 0 10px 0;
+    perspective: 1000px;
+}
+
+.filmCardInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.filmCard:hover .filmCardInner,
+.filmCard:focus-within .filmCardInner {
+    transform: rotateY(180deg);
+}
+
+.filmCardFront,
+.filmCardBack {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid var(--mainColor);
+    border-radius: 10px 0 10px 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.filmCardFront {
+    background-color: var(--backgroundColor);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.filmCardBack {
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    color: var(--mainColor);
+    background-color: var(--backgroundColor);
+    transform: rotateY(180deg);
+}
+
+.filmCardTitle {
+    margin-top: 0;
+}
+
+.filmCardDescription {
+    color: #fff;
+}

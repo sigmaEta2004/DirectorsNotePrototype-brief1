@@ -2,12 +2,25 @@ import './search.css'
 import { useState } from 'react'
 import films from './films.json'
 
-const filterFields = ['form', 'genre', 'year', 'country']
+const filterFields = [
+    'form',
+    'genres',
+    'year',
+    'country',
+    'filmingCountry',
+    'storyLocation',
+    'shootingFormat',
+    'colour',
+    'aspectRatio',
+    'techniques',
+    'themes',
+    'editorialType',
+]
 
 function compileFilters(filmList) {
     return filterFields.reduce((filters, field) => {
         const values = filmList
-            .map((film) => film[field])
+            .flatMap((film) => Array.isArray(film[field]) ? film[field] : [film[field]])
             .filter((value) => value !== null && value !== undefined && String(value).trim() !== '')
             .map(String)
 
@@ -45,8 +58,11 @@ function FilmCard({ film }) {
                 />
                 <div className="filmCardBack">
                     <h2 className="filmCardTitle">{film.title}</h2>
-                    <p>{film.year} · {film.form} · {film.genre}</p>
+                    <p>{film.year} · {film.form} · {film.genres?.join(', ') || 'Genre not listed'}</p>
                     <p className="filmCardDescription">{film.synopsis}</p>
+                    <p><strong>Director IDs:</strong> {film.directorIds?.join(', ') || 'Not listed'}</p>
+                    <p><strong>Aspect ratio:</strong> {film.aspectRatio || 'Not listed'}</p>
+                    <p><strong>Techniques:</strong> {film.techniques?.join(', ') || 'Not listed'}</p>
                 </div>
             </div>
         </article>
@@ -89,11 +105,12 @@ export default function Search() {
         const searchableValues = [
             film.title,
             film.synopsis,
-            film.form,
-            film.genre,
-            film.country,
-            film.year,
-        ].map((value) => String(value).toLowerCase())
+            film.directorIds,
+            ...filterFields.map((field) => film[field]),
+        ]
+            .flatMap((value) => Array.isArray(value) ? value : [value])
+            .filter((value) => value !== null && value !== undefined)
+            .map((value) => String(value).toLowerCase())
 
         return terms.every((term) =>
             searchableValues.some((value) => value.includes(term.toLowerCase()))
@@ -124,7 +141,7 @@ export default function Search() {
 
             <div id="filmList">
                 {terms.length === 0 ? (
-                    <p>Search by form, genre, year, or country (for example: Documentary 2024).</p>
+                    <p>Search by film details such as Documentary, 2024, or Digital.</p>
                 ) : matchingFilms.length > 0 ? (
                     matchingFilms.map((film) => (
                         <FilmCard key={film.id} film={film} />
